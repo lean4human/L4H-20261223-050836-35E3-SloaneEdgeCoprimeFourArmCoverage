@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-050836-35E3-SloaneEdgeCoprimeFourArmCoverage",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "432a10ecd0f7d91c829bc98859ae31d072f23f6b80621679f8867ad23e396505",
+      "source": {
+        "revision": "d4c8c15ebd041594c431865ae9d862b92eb1c092",
+        "path": "README.md",
+        "sha256": "d40dae6e7b6fafc8fd0c463d12db4a07539494bb4d1330d87aef2202f7428b72",
+        "authors": [
+          "N. J. A. Sloane"
+        ],
+        "locator": "OEIS A257335, revision fifteen, lines five to ten and thirteen, construction and coverage of all four arms",
+        "prior_credit": "N. J. A. Sloane proposed this version in April 2015. In Open Math Agents, sturdy4days proved existence and uniqueness of the sequence and occurrence of every positive power of a prime. Two divisibility conditions in the reduction remain open."
+      },
+      "reading": {
+        "en": {
+          "statement": "Put $2,3,4,5$ clockwise in the upper right, lower right, lower left and upper left cells around one vertex of a square grid. Each number starts an arm. The arm starting at $2$ moves right one cell, down three, left five, up seven, then right nine, continuing clockwise with successive odd run lengths. Rotate this path about the common vertex by one, two and three clockwise quarter turns for the other arms.\n\nExtend the arms one cell at a time in the repeating order $2,3,4,5$. At each new cell put the least integer greater than $1$ that has not been used anywhere on the grid and is coprime to every number already in a cell sharing an edge with it. Diagonals impose no condition.\n\nDoes every integer greater than $1$ eventually occur on at least one of the four arms?",
+          "title": "Do four spiral arms with coprime edge neighbours cover every integer above one?",
+          "value": "The rule prevents repetition. Coverage would make the four interleaved arms enumerate every integer above one exactly once."
+        },
+        "zh": {
+          "statement": "在方格纸上选一个格点，依次在它右上、右下、左下、左上的四格填入 $2,3,4,5$。每个数是一条螺旋臂的起点。从 $2$ 出发的臂先向右走一格，再向下三格、向左五格、向上七格、向右九格，此后每段比上一段多两格，每次都向右转。把这条路径绕中心格点顺时针旋转四分之一圈、半圈和四分之三圈，得到其余三条臂。\n\n按起点 $2,3,4,5$ 的次序轮流延伸，每次只前进一格。在新格填入满足以下条件的最小整数。它大于 $1$，在整张方格纸上从未用过，并且与所有共边的已填邻格中的数都互素。只共角的格子不受这个限制。\n\n每个大于 $1$ 的整数最终都会出现在四条臂中的某一条上吗？",
+          "title": "仅要求共边互素的四条螺旋臂能否覆盖所有大于一的整数？",
+          "value": "规则保证没有重复。若猜想成立，交替读取四条臂就能把所有大于一的整数各列出一次。"
+        }
+      }
+    }
+  }
 }
