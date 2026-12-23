@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "432a10ecd0f7d91c829bc98859ae31d072f23f6b80621679f8867ad23e396505",
-      "source": {
-        "revision": "d4c8c15ebd041594c431865ae9d862b92eb1c092",
-        "path": "README.md",
-        "sha256": "d40dae6e7b6fafc8fd0c463d12db4a07539494bb4d1330d87aef2202f7428b72",
-        "authors": [
-          "N. J. A. Sloane"
-        ],
-        "locator": "OEIS A257335, revision fifteen, lines five to ten and thirteen, construction and coverage of all four arms",
-        "prior_credit": "N. J. A. Sloane proposed this version in April 2015. In Open Math Agents, sturdy4days proved existence and uniqueness of the sequence and occurrence of every positive power of a prime. Two divisibility conditions in the reduction remain open."
-      },
       "reading": {
         "en": {
           "statement": "Put $2,3,4,5$ clockwise in the upper right, lower right, lower left and upper left cells around one vertex of a square grid. Each number starts an arm. The arm starting at $2$ moves right one cell, down three, left five, up seven, then right nine, continuing clockwise with successive odd run lengths. Rotate this path about the common vertex by one, two and three clockwise quarter turns for the other arms.\n\nExtend the arms one cell at a time in the repeating order $2,3,4,5$. At each new cell put the least integer greater than $1$ that has not been used anywhere on the grid and is coprime to every number already in a cell sharing an edge with it. Diagonals impose no condition.\n\nDoes every integer greater than $1$ eventually occur on at least one of the four arms?",
@@ -35,7 +23,43 @@
           "title": "仅要求共边互素的四条螺旋臂能否覆盖所有大于一的整数？",
           "value": "规则保证没有重复。若猜想成立，交替读取四条臂就能把所有大于一的整数各列出一次。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first four placements are fixed. All subsequent ones use the greedy rule. The statement quantifies over integers starting at two and over the union of all arms.",
+        "correspondence": {
+          "conclusion": "There is a sequence following the rule that contains every natural number greater than one.",
+          "correspondence": "With right and down positive, the upper right starting cell is the origin. Each group of four placements adds one label on each arm. At round k, the integer square root selects the ring. The offset runs from zero to twice the ring index. The four cases traverse its four sides in clockwise order. The arm index advances the side by a quarter turn. Requiring the absolute coordinate differences to sum to one selects the four edge neighbours. The starting two and four occupy opposite corners. Every prior index is tested for distinctness. Minimality is required among all admissible integers above one. The first four placements are fixed. All subsequent ones use the greedy rule. The statement quantifies over integers starting at two and over the union of all arms.",
+          "definitions": "The grid is infinite in all directions. Each new label must differ from every earlier label, including labels on other arms.",
+          "hypotheses": "An arbitrary integer above one. The four arms share a single set of used values.",
+          "reviewer": "site-review-muaRKPqXVI1tFL-1mEoY0zuilCMQLZ9W17SlnoA0VaE",
+          "scope": "The first four placements are fixed. All subsequent ones use the greedy rule. The statement quantifies over integers starting at two and over the union of all arms.",
+          "source_statement": "Put $2,3,4,5$ clockwise in the upper right, lower right, lower left and upper left cells around one vertex of a square grid. Each number starts an arm. The arm starting at $2$ moves right one cell, down three, left five, up seven, then right nine, continuing clockwise with successive odd run lengths. Rotate this path about the common vertex by one, two and three clockwise quarter turns for the other arms.\n\nExtend the arms one cell at a time in the repeating order $2,3,4,5$. At each new cell put the least integer greater than $1$ that has not been used anywhere on the grid and is coprime to every number already in a cell sharing an edge with it. Diagonals impose no condition.\n\nDoes every integer greater than $1$ eventually occur on at least one of the four arms?"
+        },
+        "dependencies": "Integer coordinates, integer square roots, coprimality, integer arithmetic and natural numbers.",
+        "domains": "The grid is infinite in all directions. Each new label must differ from every earlier label, including labels on other arms.",
+        "evidence": {
+          "audit_sha256": "7b6cf7fa6a931a76baf73258c782137b4bb4671ac3486b4f8a29750c25b646ac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d349e15cac0004885b576985dbd244c580a52c634fe276d29d39d4ec4228dac0"
+        },
+        "nonvacuity": "The second round is seven, eight, nine and six. After any finite prefix a prime larger than every used number is available. The existence formulation requires a sequence obeying the rule.",
+        "preparer": "site-publication-d4c8c15ebd041594c431865ae9d862b92eb1c092",
+        "reviewer": "site-review-muaRKPqXVI1tFL-1mEoY0zuilCMQLZ9W17SlnoA0VaE",
+        "source_sha256": "d40dae6e7b6fafc8fd0c463d12db4a07539494bb4d1330d87aef2202f7428b72",
+        "target_digest": "432a10ecd0f7d91c829bc98859ae31d072f23f6b80621679f8867ad23e396505"
+      },
+      "source": {
+        "authors": [
+          "N. J. A. Sloane"
+        ],
+        "locator": "OEIS A257335, revision fifteen, lines five to ten and thirteen, construction and coverage of all four arms",
+        "path": "README.md",
+        "prior_credit": "N. J. A. Sloane proposed this version in April 2015. In Open Math Agents, sturdy4days proved existence and uniqueness of the sequence and occurrence of every positive power of a prime. Two divisibility conditions in the reduction remain open.",
+        "revision": "d4c8c15ebd041594c431865ae9d862b92eb1c092",
+        "sha256": "d40dae6e7b6fafc8fd0c463d12db4a07539494bb4d1330d87aef2202f7428b72"
+      },
+      "state": "ready",
+      "target_digest": "432a10ecd0f7d91c829bc98859ae31d072f23f6b80621679f8867ad23e396505"
     }
   }
 }
